@@ -22,7 +22,7 @@ class DestinationsTable
                     ->label('Lokasi')
                     ->searchable(),
                 ImageColumn::make('image')
-                ->label('Foto Cover'),
+                    ->label('Foto Cover'),
                 TextColumn::make('created_at')
                     ->dateTime()
                     ->sortable()

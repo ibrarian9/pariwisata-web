@@ -18,7 +18,7 @@
     <div class="max-w-6xl mx-auto px-6 pb-16 grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-8">
         @foreach ($destinations as $item)
             <div class="relative rounded-xl overflow-hidden shadow-lg group h-64">
-                <img src="{{ Storage::disk('public_uploads')->url('uploads/' . $item->image) }}"
+                <img src="{{ Storage::disk('public')->url($item->image) }}" 
                     alt="{{ $item->name }}"
                     class="absolute inset-0 w-full h-full object-cover group-hover:scale-105 transition-transform duration-500">
                 <div class="absolute inset-0 bg-black/50"></div>

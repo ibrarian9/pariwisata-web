@@ -1,6 +1,6 @@
   <div>
       <div class="relative h-[50vh] bg-cover bg-center"
-          style="background-image: url('{{ Storage::disk('public_uploads')->url('uploads/' . $destination->image) }}');">
+          style="background-image: url('{{ Storage::disk('public')->url($destination->image) }}');">
           <div class="absolute inset-0 bg-black/50"></div>
           <div class="relative z-10 ms-10 flex justify-center items-center h-full">
               <h1 class="text-white text-4xl md:text-6xl font-bold">
@@ -13,13 +13,15 @@
           {{-- Gallery --}}
           <div class="relative w-full overflow-hidden pb-12 group">
               <div class="gallery-scroll flex gap-6 animate-scroll group-hover:animate-scroll-reverse">
-                  @foreach ($destination->gallery as $image)
+                  @if ($destination->gallery != null) 
+                      @foreach ($destination->gallery as $image)
                       <div class="relative flex-shrink-0 w-80 h-64 overflow-hidden rounded-xl shadow-md group/item">
-                          <img src="{{ Storage::disk('public_uploads')->url('uploads/' . $image['url']) }}"
-                              alt="Gallery {{ $destination->name }}"
+                          <img src="{{ Storage::disk('public')->url($image['url']) }}"
+                               alt="Gallery {{ $destination->name }}"
                               class="w-full h-full object-cover group-hover/item:scale-110 transition-transform duration-500">
                       </div>
                   @endforeach
+                  @endif  
               </div>
           </div>
 
